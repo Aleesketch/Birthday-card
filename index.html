@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎉 Happy Birthday!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+  color: #333;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 3rem;
+}
+
+section {
+  background: #fff;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.candle {
+  font-size: 4rem;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+.gallery img {
+  width: 90px;
+  border-radius: 10px;
+  margin: 5px;
+}
+
+.sticker {
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+#gift {
+  font-size: 3rem;
+  cursor: pointer;
+}
+
+.fireworks {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, transparent, black);
+  animation: flash 0.3s infinite alternate;
+}
+
+@keyframes flash {
+  from { opacity: 0.2; }
+  to { opacity: 0.8; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<h1>🎂 Happy Birthday!</h1>
+
+<section>
+  <p style="font-family:Pacifico;font-size:1.5rem;">
+    Dear <b>🎈 You 🎈</b>,  
+    May your day be filled with laughter, cake, and unforgettable memories 💖
+  </p>
+</section>
+
+<section>
+  <h2>🕯️ Make a Wish</h2>
+  <div class="candle" onclick="blowCandle()">🕯️</div>
+  <p id="surprise" class="hidden">✨ Surprise unlocked! Your wish is on its way ✨</p>
+</section>
+
+<section>
+  <h2>🎵 Celebration Music</h2>
+  <button onclick="music.play()">▶ Play Music</button>
+  <audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0c8f4a2d0c.mp3"></audio>
+</section>
+
+<section>
+  <h2>⏳ Countdown to Birth Hour</h2>
+  <div id="countdown"></div>
+</section>
+
+<section>
+  <h2>🖼️ Shared Memories</h2>
+  <input type="file" multiple accept="image/*" onchange="addPhotos(event)">
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section>
+  <h2>💌 Guestbook</h2>
+  <input id="guestName" placeholder="Your name">
+  <input id="guestMsg" placeholder="Your wish">
+  <div>
+    <span class="sticker" onclick="addSticker('🎉')">🎉</span>
+    <span class="sticker" onclick="addSticker('💖')">💖</span>
+    <span class="sticker" onclick="addSticker('🎂')">🎂</span>
+  </div>
+  <button onclick="addEntry()">Add Entry</button>
+  <ul id="entries"></ul>
+</section>
+
+<section>
+  <h2>🎁 Virtual Gift</h2>
+  <div id="gift" onclick="unwrap()">🎁</div>
+  <p id="giftMsg" class="hidden">🎊 You got happiness, luck & unlimited cake!</p>
+</section>
+
+<script>
+// Confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+let confetti = Array.from({length:150}, () => ({
+  x: Math.random()*canvas.width,
+  y: Math.random()*canvas.height,
+  r: Math.random()*6+2
+}));
+function drawConfetti() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confetti.forEach(c=>{
+    ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+    ctx.beginPath();
+    ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+    ctx.fill();
+    c.y+=2; if(c.y>canvas.height) c.y=0;
+  });
+  requestAnimationFrame(drawConfetti);
+}
+drawConfetti();
+
+// Candle
+function blowCandle(){
+  document.querySelector(".candle").textContent="💨";
+  document.getElementById("surprise").classList.remove("hidden");
+}
+
+// Gallery
+function addPhotos(e){
+  [...e.target.files].forEach(f=>{
+    let img=document.createElement("img");
+    img.src=URL.createObjectURL(f);
+    gallery.appendChild(img);
+  });
+}
+
+// Guestbook
+let count=0;
+function addSticker(s){ guestMsg.value+=s; }
+function addEntry(){
+  let li=document.createElement("li");
+  li.textContent=`${guestName.value}: ${guestMsg.value}`;
+  entries.appendChild(li);
+  count++;
+  if(count===10) fireworks();
+  guestName.value=guestMsg.value="";
+}
+
+// Fireworks
+function fireworks(){
+  let f=document.createElement("div");
+  f.className="fireworks";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),2000);
+}
+
+// Gift
+function unwrap(){
+  gift.textContent="🎊";
+  giftMsg.classList.remove("hidden");
+}
+
+// Countdown
+const birth = new Date();
+birth.setHours(birth.getHours()+2);
+setInterval(()=>{
+  let diff=birth-new Date();
+  countdown.textContent =
+    diff>0 ? Math.floor(diff/1000)+" seconds to go!" : "🎉 It's time!";
+},1000);
+</script>
+
+</body>
+</html>
