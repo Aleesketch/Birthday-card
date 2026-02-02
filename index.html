@@ -97,7 +97,15 @@ section {
 <section>
   <h2>🎵 Celebration Music</h2>
   <button onclick="music.play()">▶ Play Music</button>
-  <audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0c8f4a2d0c.mp3"></audio>
+ <script>
+let started = false;
+document.body.addEventListener("click", () => {
+  if (!started) {
+    music.play();
+    started = true;
+  }
+});
+ </script>
 </section>
 
 <section>
